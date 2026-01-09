@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>After School Calm-Down Toolkit - Help Your Neurodivergent Child Transition Peacefully</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #030303;
+            background-color: #F6F1E9;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h1, h2, h3 {
+            color: #605829;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        p {
+            font-size: 1rem;
+            color: #030303;
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #B1654F;
+            color: white;
+            padding: 1rem 2.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(177, 101, 79, 0.3);
+            border: none;
+            cursor: pointer;
+            min-height: 48px;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            background-color: #9a5643;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(177, 101, 79, 0.4);
+        }
+
+        /* Background Decorative Blobs */
+        .blur-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #B1654F, #605829);
+            top: -100px;
+            right: -100px;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(225deg, #605829, #B1654F);
+            bottom: -150px;
+            left: -150px;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 6rem 0;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(177, 101, 79, 0.15);
+            color: #B1654F;
+            padding: 0.5rem 1.25rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            width: fit-content;
+        }
+
+        .hero-subheadline {
+            font-size: 1.25rem;
+            color: #605829;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .hero-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 1.125rem;
+            color: #030303;
+        }
+
+        .hero-features li:before {
+            content: "✓";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background-color: #B1654F;
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .hero-right img {
+            width: 100%;
+            height: auto;
+            border-radius: 2rem;
+            box-shadow: 0 20px 60px rgba(96, 88, 41, 0.25);
+        }
+
+        /* Intro Text Section */
+        .intro-text {
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .intro-text .container {
+            max-width: 800px;
+        }
+
+        .intro-text p {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: #605829;
+            font-weight: 500;
+        }
+
+        /* Featured Product Section */
+        .featured-product {
+            padding: 5rem 0;
+            background: white;
+            position: relative;
+        }
+
+        .product-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 60px rgba(96, 88, 41, 0.2);
+        }
+
+        .product-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 2.25rem;
+            color: #605829;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #B1654F;
+            margin-bottom: 0.5rem;
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #605829;
+        }
+
+        .trust-badge span {
+            font-size: 1.5rem;
+        }
+
+        .product-benefits {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .product-benefits li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.875rem;
+            font-size: 1.0625rem;
+        }
+
+        .product-benefits li:before {
+            content: "✓";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background-color: #28a745;
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            flex-shrink: 0;
+            font-size: 0.875rem;
+        }
+
+        /* Benefits Grid */
+        .benefits-grid {
+            padding: 6rem 0;
+        }
+
+        .benefits-grid h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .benefits-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(96, 88, 41, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(96, 88, 41, 0.15);
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 0.75rem;
+        }
+
+        .benefit-card p {
+            font-size: 0.9375rem;
+            color: #030303;
+        }
+
+        /* Feature Showcase */
+        .feature-showcase {
+            padding: 5rem 0;
+        }
+
+        .feature-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .feature-content.reverse {
+            direction: rtl;
+        }
+
+        .feature-content.reverse > * {
+            direction: ltr;
+        }
+
+        .feature-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 60px rgba(96, 88, 41, 0.2);
+        }
+
+        .feature-text ul {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .feature-text ul li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.875rem;
+        }
+
+        .feature-text ul li:before {
+            content: "→";
+            color: #B1654F;
+            font-weight: bold;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        /* Target Audience */
+        .target-audience {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .target-audience h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .audience-list {
+            max-width: 800px;
+            margin: 0 auto;
+            list-style: none;
+        }
+
+        .audience-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: #F6F1E9;
+            border-radius: 1rem;
+            font-size: 1.0625rem;
+        }
+
+        .audience-list li:before {
+            content: "👤";
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 0;
+        }
+
+        .testimonials h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(96, 88, 41, 0.1);
+        }
+
+        .stars {
+            color: #FFC107;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-quote {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #030303;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #605829;
+        }
+
+        .testimonial-role {
+            font-size: 0.875rem;
+            color: #605829;
+            opacity: 0.8;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .faq h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        details {
+            background: #F6F1E9;
+            margin-bottom: 1rem;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            cursor: pointer;
+        }
+
+        summary {
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: #605829;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary:after {
+            content: "+";
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #B1654F;
+        }
+
+        details[open] summary:after {
+            content: "−";
+        }
+
+        details p {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(96, 88, 41, 0.2);
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta h2 {
+            margin-bottom: 1rem;
+        }
+
+        .final-cta p {
+            font-size: 1.25rem;
+            color: #605829;
+            margin-bottom: 2rem;
+        }
+
+        .cta-price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #B1654F;
+            margin-bottom: 2rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            h3 {
+                font-size: 1.25rem;
+            }
+
+            .hero {
+                padding: 3rem 0;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-subheadline {
+                font-size: 1.0625rem;
+            }
+
+            .hero-features li {
+                font-size: 1rem;
+            }
+
+            .btn-primary {
+                width: 100%;
+                padding: 1rem 1.5rem;
+            }
+
+            .intro-text {
+                padding: 3rem 0;
+            }
+
+            .intro-text p {
+                font-size: 1.0625rem;
+            }
+
+            .featured-product {
+                padding: 3rem 0;
+            }
+
+            .product-showcase {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .product-name {
+                font-size: 1.75rem;
+            }
+
+            .product-price {
+                font-size: 2.25rem;
+            }
+
+            .trust-badges {
+                gap: 1rem;
+            }
+
+            .benefits-grid {
+                padding: 4rem 0;
+            }
+
+            .benefits-cards {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .feature-showcase {
+                padding: 3rem 0;
+            }
+
+            .feature-content,
+            .feature-content.reverse {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                direction: ltr;
+            }
+
+            .target-audience {
+                padding: 3rem 0;
+            }
+
+            .testimonials {
+                padding: 4rem 0;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .faq {
+                padding: 3rem 0;
+            }
+
+            .final-cta {
+                padding: 4rem 0;
+            }
+
+            .cta-price {
+                font-size: 2.5rem;
+            }
+
+            .blob-1,
+            .blob-2 {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="blur-blob blob-1"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <span class="badge">✨ Proven Toolkit for Parents</span>
+                    <h1>Transform After-School Meltdowns Into Peaceful Transitions</h1>
+                    <p class="hero-subheadline">The After School Calm-Down Toolkit gives you structured, proven strategies to help your neurodivergent child (ages 5-10) regulate emotions during that critical post-school window.</p>
+                    <ul class="hero-features">
+                        <li>Evidence-based activities designed for ADHD and sensory processing challenges</li>
+                        <li>Interactive workbook format your child will actually engage with</li>
+                        <li>Step-by-step guidance for overwhelmed parents seeking real solutions</li>
+                    </ul>
+                    <a href="https://advaice.io" class="btn-primary">Get Instant Access Now</a>
+                </div>
+                <div class="hero-right">
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/hola-ninos/hero.png" alt="Parent using After School Calm-Down Toolkit with child">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Text Section -->
+    <section class="intro-text">
+        <div class="container">
+            <p>You know that moment when your child walks through the door after school and everything just... explodes? It doesn't have to be this way anymore.</p>
+        </div>
+    </section>
+
+    <!-- Featured Product Section -->
+    <section class="featured-product">
+        <div class="container">
+            <div class="product-showcase">
+                <div class="product-image">
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/hola-ninos/product.png" alt="After School Calm-Down Toolkit Digital Workbook">
+                </div>
+                <div class="product-details">
+                    <h2 class="product-name">After School Calm-Down Toolkit</h2>
+                    <div class="product-price">$12.95</div>
+                    <a href="https://advaice.io" class="btn-primary">Buy Now - Get Instant Access</a>
+                    <div class="trust-badges">
+                        <div class="trust-badge">
+                            <span>🔒</span>
+                            <div>Secure Checkout</div>
+                        </div>
+                        <div class="trust-badge">
+                            <span>🛡️</span>
+                            <div>Money-Back Guarantee</div>
+                        </div>
+                        <div class="trust-badge">
+                            <span>⚡</span>
+                            <div>Instant Access</div>
+                        </div>
+                    </div>
+                    <ul class="product-benefits">
+                        <li>Interactive workbook with printable activities your child will love</li>
+                        <li>Specifically designed for ADHD and sensory processing challenges</li>
+                        <li>Practical strategies you can implement TODAY for immediate relief</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Grid -->
+    <section class="benefits-grid">
+        <div class="container">
+            <h2>Why Parents Love This Toolkit</h2>
+            <div class="benefits-cards">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Targeted Solutions</h3>
+                    <p>Every activity is specifically designed for neurodivergent children ages 5-10, addressing the unique challenges of post-school dysregulation.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⏱️</div>
+                    <h3>Quick Implementation</h3>
+                    <p>No complicated theories or lengthy reading. Get clear, actionable strategies you can start using the moment your child walks through the door.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🧩</div>
+                    <h3>Sensory-Friendly</h3>
+                    <p>Activities designed with sensory processing in mind, helping your child self-regulate without becoming overwhelmed.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💪</div>
+                    <h3>Parent Empowerment</h3>
+                    <p>Stop feeling helpless during meltdowns. Gain confidence with proven techniques that actually work for neurodivergent children.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Showcase 1 -->
+    <section class="feature-showcase">
+        <div class="container">
+            <div class="feature-content">
+                <div class="feature-image">
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/hola-ninos/feature1.png" alt="Interactive activities from the toolkit">
+                </div>
+                <div class="feature-text">
+                    <h2>Evidence-Based Activities That Actually Work</h2>
+                    <p>This isn't just another generic parenting guide. Every activity in the toolkit is grounded in research on neurodevelopmental differences and has been tested with real families navigating ADHD and sensory challenges.</p>
+                    <ul>
+                        <li>Visual emotion regulation charts your child can understand</li>
+                        <li>Sensory break activities that release pent-up energy safely</li>
+                        <li>Transition routines that make coming home predictable and calm</li>
+                        <li>Parent scripts for when you're feeling overwhelmed too</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Showcase 2 -->
+    <section class="feature-showcase">
+        <div class="container">
+            <div class="feature-content reverse">
+                <div class="feature-image">
+                    <img src="https://nyrslifytgbluamxpqzq.supabase.co/storage/v1/object/public/website-images/hola-ninos/feature2.png" alt="Calm home environment setup">
+                </div>
+                <div class="feature-text">
+                    <h2>Create Your Personalized After-School Routine</h2>
+                    <p>No two neurodivergent children are exactly alike. This toolkit helps you customize activities to match your child's specific sensory profile and regulation needs.</p>
+                    <ul>
+                        <li>Identify your child's unique triggers and sensory preferences</li>
+                        <li>Build a predictable routine that reduces anxiety</li>
+                        <li>Track progress and adjust strategies as your child grows</li>
+                        <li>Printable resources you can post around your home for easy reference</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience -->
+    <section class="target-audience">
+        <div class="container">
+            <h2>Is This Toolkit Right For You?</h2>
+            <ul class="audience-list">
+                <li><strong>You're a parent of a neurodivergent child</strong> (ages 5-10) who experiences meltdowns, emotional outbursts, or dysregulation after school ends</li>
+                <li><strong>You're navigating ADHD</strong> or sensory processing challenges and traditional parenting advice just doesn't work for your child</li>
+                <li><strong>You feel overwhelmed and helpless</strong> during that critical after-school window when emotions run high</li>
+                <li><strong>You want evidence-based tools</strong> that are actually designed for neurodivergent children, not just adapted from typical development strategies</li>
+                <li><strong>You're ready for practical solutions</strong> you can implement immediately without reading through lengthy theory</li>
+                <li><strong>You're looking for structure and guidance</strong> to help your child transition from school stress to home calm</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>What Parents Are Saying</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-quote">"This toolkit literally saved our afternoons. My 7-year-old with ADHD used to explode the second he got home. Now we have a routine that actually works. The visual charts are a game-changer!"</p>
+                    <div class="testimonial-author">Sarah M.</div>
+                    <div class="testimonial-role">Mom of two, including one neurodivergent child</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-quote">"I've tried so many different approaches, but nothing understood my daughter's sensory needs like this toolkit. The activities are engaging, not overwhelming, and I finally feel like I know what to do when she comes home dysregulated."</p>
+                    <div class="testimonial-author">Jennifer T.</div>
+                    <div class="testimonial-role">Parent of 6-year-old with SPD</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-quote">"For $12.95, this is hands-down the best investment I've made in parenting resources. It's practical, immediately useful, and actually designed for kids like mine. I recommend it to every parent in our support group."</p>
+                    <div class="testimonial-author">Michael R.</div>
+                    <div class="testimonial-role">Dad of 9-year-old with ADHD</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <details>
+                    <summary>What ages is this toolkit appropriate for?</summary>
+                    <p>The After School Calm-Down Toolkit is specifically designed for neurodivergent children ages 5-10. The activities, language, and strategies are tailored to this developmental stage and the unique challenges these children face during the critical after-school transition period.</p>
+                </details>
+                <details>
+                    <summary>Will this work for my child's specific diagnosis?</summary>
+                    <p>While this toolkit is especially effective for children with ADHD and sensory processing challenges, the strategies are beneficial for various neurodivergent profiles including autism spectrum, anxiety disorders, and other conditions affecting emotional regulation. The customizable approach allows you to adapt activities to your child's unique needs.</p>
+                </details>
+                <details>
+                    <summary>How quickly will I see results?</summary>
+                    <p>Many parents report seeing improvements within the first week of implementation. However, consistency is key. The toolkit includes guidance on establishing routines that become more effective over time as your child becomes familiar with the structure and activities.</p>
+                </details>
+                <details>
+                    <summary>What format is the toolkit, and how do I access it?</summary>
+                    <p>The After School Calm-Down Toolkit is a digital interactive workbook (PDF format) that you receive instantly after purchase. You can view it on any device, print specific pages for your child, or keep it digital. Many parents find it helpful to have both a printed copy for quick reference and the digital version accessible on their phone or tablet.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="blur-blob blob-2"></div>
+        <div class="container">
+            <h2>Ready to Transform Your After-School Experience?</h2>
+            <p>Join hundreds of parents who've discovered peace during the post-school hours</p>
+            <div class="cta-price">$12.95</div>
+            <a href="https://advaice.io" class="btn-primary">Get Instant Access to the Toolkit</a>
+        </div>
+    </section>
+</body>
+</html>
